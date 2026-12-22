@@ -86,5 +86,8 @@ let t=0;const lines=k.map(n=>{t+=cart[n].p*cart[n].q;return `• ${n} x${cart[n]
 open('https://wa.me/919619582682?text='+encodeURIComponent(`Hello Cafe Rahmaniya! I am ${$('#cName').value||'a customer'}.\nMy order:\n${lines.join('\n')}\nTotal approx: ₹${t}\nNote: ${$('#cNote').value||'-'}`))};
 $('#book').onsubmit=e=>{e.preventDefault();
 open('https://wa.me/919619582682?text='+encodeURIComponent(`Hello Cafe Rahmaniya! Group enquiry.\nName: ${$('#bName').value}\nPeople: ${$('#bPeople').value}\nDate: ${$('#bDate').value} Time: ${$('#bTime').value}\nNote: ${$('#bNote').value||'-'}`))};
-$('#pauseMotion').onclick=e=>{document.body.classList.toggle('paused');e.target.textContent=document.body.classList.contains('paused')?'Play motion':'Pause motion'};
+
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* INFINITE AUTO-SCROLL GALLERY */
+(function(){const items=MENU.concat(MENU);$('#mtrack').innerHTML=items.map(d=>`<figure><img loading="lazy" src="${IMGS[d[4]]}" alt="${d[0]}"><figcaption>${d[0]} · ₹${d[2]}</figcaption></figure>`).join('')})();

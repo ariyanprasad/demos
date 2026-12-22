@@ -95,3 +95,11 @@ body.paused *{animation-play-state:paused!important}
 @media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}.slab{padding:72px 5vw}.story img{height:440px}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){nav,.call{display:none}.grid,.rev-grid,.cats{grid-template-columns:1fr}.wheel-grid,.story,.visit{grid-template-columns:1fr;gap:40px}
 .slab{padding:60px 6vw;margin:8px;border-radius:28px}.hero{margin:8px;border-radius:28px;padding-top:130px}h1{font-size:52px}.cat{min-height:52vh}.story img{height:320px}}
+
+.marquee{overflow:hidden;border-radius:28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mtrack{display:flex;gap:18px;width:max-content;animation:mq 36s linear infinite;will-change:transform}
+.marquee:hover .mtrack{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mtrack figure{margin:0;flex:0 0 300px;height:380px;border-radius:24px;overflow:hidden;position:relative}
+.mtrack img{width:100%;height:100%;object-fit:cover}
+.mtrack figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,#100b06e6);color:#fff;font-family:Fraunces;font-size:21px}
