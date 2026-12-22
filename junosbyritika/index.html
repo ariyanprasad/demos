@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Junos by Ritika — Eggless Mumbai Bakery | Pinni, Panjiri, Cakes & Brownies</title>
+<meta name="description" content="Junos by Ritika is a Mumbai eggless bakery: winter pinni and jowar panjiri, plum cakes, protein brownies, mini choco chip cookies, cheese platters and custom cakes. Gluten-free and refined-sugar-free options, bulk and corporate orders.">
+<link rel="canonical" href="https://ariyanprasad.github.io/demos/junosbyritika/">
+<meta property="og:title" content="Junos by Ritika — Mumbai eggless bakery"><meta property="og:description" content="Maa ke haath jaisi pinni, eggless cakes and winter bakes from a Mumbai home bakery."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='34' fill='%23b5546e'/%3E%3Ccircle cx='38' cy='44' r='5' fill='%23f7e8dd'/%3E%3Ccircle cx='58' cy='38' r='5' fill='%23f7e8dd'/%3E%3Ccircle cx='62' cy='62' r='5' fill='%23f7e8dd'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Junos by Ritika","telephone":"+91-8698053044","servesCuisine":"Eggless bakery","address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressRegion":"Maharashtra","addressCountry":"IN"},"sameAs":["https://www.instagram.com/junosbyritika/"]}</script>
+</head><body>
+<div class="demobar">Demo concept website — made to show Junos by Ritika what its own ordering page could look like. Not the official site yet.</div>
+<header class="nav"><a class="brand" href="#top"><img data-img="logo_profile" alt="Junos by Ritika logo"><span>Junos <em>by Ritika</em></span></a>
+<nav><a href="#menu">Menu</a><a href="#dabba">Build your dabba</a><a href="#gallery">Gallery</a><a href="#bulk">Bulk & corporate</a><a href="#faq">FAQ</a></nav>
+<a class="orderbtn" href="https://wa.me/918698053044?text=Hi%20Ritika%2C%20I%20want%20to%20order%20from%20Junos." target="_blank" rel="noopener">Order on WhatsApp</a></header>
+
+<main id="top">
+<section class="hero">
+ <figure class="hero-img reveal"><img data-img="pinni" alt="Junos winter pinni, made with desi ghee"><figcaption>The pinni reel Mumbai could not stop watching — @junosbyritika</figcaption></figure>
+ <div class="reveal">
+  <p class="kicker">Mumbai · 100% eggless · FSSAI approved</p>
+  <h1>Sardiyon ki zaroorat,<br><span>baked in Mumbai.</span></h1>
+  <p class="lede">Junos is Ritika's eggless home bakery — Punjabi pinni and jowar panjiri the way winter demands, plum cakes at Christmas, protein brownies for the gym crowd, and custom cakes the rest of the year. Gluten-free and refined-sugar-free options across the menu.</p>
+  <div class="cta"><a class="btn" href="#dabba">Build your order</a><a class="btn alt" href="#menu">See the menu</a></div>
+  <ul class="chips"><li>Eggless everything</li><li>Gluten-free options</li><li>Refined-sugar-free options</li><li>Bulk & corporate orders</li></ul>
+ </div>
+</section>
+
+<section class="season reveal">
+ <div><p class="kicker light">Right now at Junos</p><h2>Pinni season is on. Christmas orders are open.</h2>
+ <p>Winter at Junos means pinni made with organic atta and desi khand, jowar panjiri sweetened with organic jaggery, and plum cakes with Christmas goodies. When a batch sells out, it sells out — pre-book on WhatsApp.</p></div>
+ <a class="btn cream" href="https://wa.me/918698053044?text=Hi%20Ritika%2C%20please%20book%20my%20winter%20order%20from%20Junos." target="_blank" rel="noopener">Pre-book on WhatsApp</a>
+</section>
+
+<section id="menu" class="section">
+ <div class="shead reveal"><p class="kicker">The menu</p><h2>What Ritika bakes</h2>
+ <p>Everything below is from Junos' own Instagram. Prices are confirmed on WhatsApp when you order — sizes and customisation change the quote, so this page builds your order first and Ritika prices it in one reply.</p></div>
+ <div class="tabs reveal" id="tabs"></div>
+ <div class="grid menu" id="menuGrid"></div>
+</section>
+
+<section id="dabba" class="section dark">
+ <div class="shead reveal"><p class="kicker light">Signature tool</p><h2>Build your dabba</h2>
+ <p>Pick what goes in, tell Ritika the occasion and date, and send the whole order in one WhatsApp message — no twenty-message back-and-forth.</p></div>
+ <div class="builder reveal">
+  <div>
+   <div id="dabbaItems"></div>
+   <div class="opts">
+    <label><input type="checkbox" id="optGF"> Make it gluten-free where possible</label>
+    <label><input type="checkbox" id="optRSF"> Refined-sugar-free where possible</label>
+    <label><input type="checkbox" id="optGift"> It's a gift — add a note</label>
+   </div>
+  </div>
+  <aside class="bsum"><h3>Your order</h3><div id="dabbaSummary"></div>
+   <label>Occasion<select id="dOcc"><option>Just because</option><option>Birthday</option><option>Christmas / festive</option><option>Winter stock-up</option><option>Office / corporate</option><option>Gifting</option></select></label>
+   <label>Needed by<input type="date" id="dDate"></label>
+   <label>Your name<input id="dName" placeholder="Name"></label>
+   <a class="btn wa" id="dWhats" target="_blank" rel="noopener">Send order on WhatsApp</a>
+   <p class="note">Ritika confirms price, pickup/delivery and timing in reply. Nothing is charged on this page.</p>
+  </aside>
+ </div>
+</section>
+
+<section id="gallery" class="section">
+ <div class="shead reveal"><p class="kicker">From the Junos kitchen</p><h2>Fresh out of the oven</h2>
+ <p>Real bakes from @junosbyritika — tap any photo to watch the reel.</p></div>
+ <div class="masonry" id="masonry"></div>
+</section>
+
+<section class="section split">
+ <div class="reveal"><p class="kicker">The baker</p><h2>Hi, I'm Ritika.</h2>
+ <p>Junos runs on one promise — everything eggless, nothing that tastes like a compromise. The winter pinni is "maa ke haath jaisi", the panjiri is jowar and desi ghee with organic jaggery, and when a fitness studio asked for protein brownies, Junos built a gluten-free, refined-sugar-free one with a sugar-free option too.</p>
+ <p>Custom cakes, cheese-and-dip platters for house parties, mini cookies for gifting — if it is in the gallery, it can be on your table.</p>
+ <div class="cta"><a class="btn" href="https://www.instagram.com/junosbyritika/" target="_blank" rel="noopener">@junosbyritika</a><a class="btn alt" href="tel:+918698053044">Call 86980 53044</a></div></div>
+ <figure class="reveal"><img data-img="platter" alt="Cheese and dip platter by Junos"><figcaption>Cheese & dip platter — cranberry pecan and burnt garlic & scallion cheeses, made in-house.</figcaption></figure>
+</section>
+
+<section id="bulk" class="section bulk">
+ <div class="reveal"><p class="kicker">Bulk & corporate</p><h2>Feeding an office, a gym or a wedding?</h2>
+ <p>Junos takes bulk and corporate orders — festive hampers, office Christmas boxes, protein brownies for fitness studios, pinni dabbas for family across the city. Tell Ritika the headcount and date; she will build the box around it.</p>
+ <a class="btn" href="https://wa.me/918698053044?text=Hi%20Ritika%2C%20I%20have%20a%20bulk%2Fcorporate%20order%20for%20Junos." target="_blank" rel="noopener">Ask about bulk orders</a></div>
+ <figure class="reveal"><img data-img="cookies" alt="Mini choco chip cookies being packed at Junos"><figcaption>Mini choco chip cookies, packed for gifting — also in gluten-free, refined-sugar-free.</figcaption></figure>
+</section>
+
+<section id="faq" class="section">
+ <div class="shead reveal"><p class="kicker">Before you order</p><h2>Good questions</h2></div>
+ <div class="faq" id="faqList"></div>
+</section>
+</main>
+
+<footer>
+ <div><strong>Junos by Ritika</strong><p>Mumbai eggless bakery · FSSAI approved<br>WhatsApp / call <a href="https://wa.me/918698053044">+91 86980 53044</a> · <a href="https://www.instagram.com/junosbyritika/" target="_blank" rel="noopener">@junosbyritika</a></p></div>
+ <div><a href="#menu">Menu</a><a href="#dabba">Build your dabba</a><a href="#bulk">Bulk & corporate</a><a href="#faq">FAQ</a></div>
+ <p class="fine">Demo concept. Menu items are from Junos' own Instagram posts; prices, delivery areas and lead times are confirmed by Ritika on WhatsApp.</p>
+</footer>
+<a class="stickywa" href="https://wa.me/918698053044?text=Hi%20Ritika%2C%20I%20want%20to%20order%20from%20Junos." target="_blank" rel="noopener">Order on WhatsApp</a>
+<script src="assets/images.js"></script><script src="script.js"></script>
+</body></html>
