@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUP2EAT Admin Dashboard — Preview</title>
+<meta name="description" content="Preview of the CUP2EAT admin dashboard: orders, inventory, invoices and dispatch. Demo data only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M15 20h70l-9 62a8 8 0 0 1-8 7H32a8 8 0 0 1-8-7z' fill='%235a3418'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="demobar">Admin dashboard preview — every number on this page is sample demo data, not real CUP2EAT sales.</div>
+<header class="nav"><a class="brand" href="index.html"><img data-img="logo_profile" alt="CUP2EAT logo"><span>CUP<em>2</em>EAT</span></a>
+<nav><a href="index.html">← Back to store</a><a href="index.html#wholesale">Café builder</a></nav>
+<div class="navact"><button class="ghost" onclick="alert('Demo preview — admin login connects in the live build.')">Admin login</button></div></header>
+
+<main class="admin">
+<p class="kicker">Owner view</p><h1 style="font-size:clamp(2rem,5vw,3.2rem)">Good morning, Varun.</h1>
+<p style="color:var(--mut);max-width:42rem">This is the panel behind the store: every order, invoice, stock level and dispatch in one screen — instead of scrolling WhatsApp chats to find who ordered what. Figures below are sample data to show the layout.</p>
+
+<div class="kpis">
+ <div class="kpi"><span>Orders this week (sample)</span><strong>38</strong><span>▲ vs last week</span></div>
+ <div class="kpi"><span>Revenue this week (sample)</span><strong>₹1,42,600</strong><span>UPI + cards + COD</span></div>
+ <div class="kpi"><span>Boxes dispatched (sample)</span><strong>112</strong><span>across 14 cities</span></div>
+ <div class="kpi"><span>Low-stock alerts</span><strong>1</strong><span>Chocolate-coated 200s</span></div>
+</div>
+
+<h2 style="font-size:1.7rem">Recent orders</h2>
+<div style="overflow:auto"><table>
+<tr><th>Order</th><th>Customer</th><th>Items</th><th>City</th><th>Amount</th><th>Status</th><th>Invoice</th></tr>
+<tr><td>#C2E-1042</td><td>Café (sample)</td><td>Classic 396 × 2, Coated 200 × 1</td><td>Mumbai</td><td>₹11,200</td><td><span class="pill amber">Packed</span></td><td><button class="ghost" onclick="alert('Demo: the live store auto-generates a GST invoice PDF here.')">View</button></td></tr>
+<tr><td>#C2E-1041</td><td>Tea cart (sample)</td><td>Classic 396 × 1</td><td>Jaipur</td><td>₹3,700</td><td><span class="pill">Dispatched</span></td><td><button class="ghost" onclick="alert('Demo: the live store auto-generates a GST invoice PDF here.')">View</button></td></tr>
+<tr><td>#C2E-1040</td><td>Event order (sample)</td><td>90 ml Coated 200 × 3</td><td>Delhi</td><td>₹10,800</td><td><span class="pill">Delivered</span></td><td><button class="ghost" onclick="alert('Demo: the live store auto-generates a GST invoice PDF here.')">View</button></td></tr>
+<tr><td>#C2E-1039</td><td>Distributor (sample)</td><td>Classic 396 × 5</td><td>Hyderabad</td><td>₹18,500</td><td><span class="pill grey">Payment pending</span></td><td><button class="ghost" onclick="alert('Demo: the live store auto-generates a GST invoice PDF here.')">View</button></td></tr>
+</table></div>
+
+<h2 style="font-size:1.7rem;margin-top:2.4rem">Inventory</h2>
+<div class="inv-grid">
+ <div class="kpi"><span>Classic Chocolate 396</span><strong>64 boxes</strong><div class="bar"><i style="width:72%"></i></div></div>
+ <div class="kpi"><span>Classic Vanilla 396</span><strong>41 boxes</strong><div class="bar"><i style="width:52%"></i></div></div>
+ <div class="kpi"><span>Classic Elaichi 396</span><strong>38 boxes</strong><div class="bar"><i style="width:47%"></i></div></div>
+ <div class="kpi"><span>Chocolate-coated 200</span><strong>12 boxes</strong><div class="bar"><i style="width:16%;background:#b3541e"></i></div><span>Reorder soon — sample alert</span></div>
+</div>
+
+<h2 style="font-size:1.7rem;margin-top:2.4rem">What the live build adds</h2>
+<div class="steps">
+ <div><b>01</b><h3>Payments</h3><p>UPI/cards at checkout, payment status against every order.</p></div>
+ <div><b>02</b><h3>Auto-invoice</h3><p>GST invoice PDF generated and emailed the moment an order is paid.</p></div>
+ <div><b>03</b><h3>Tracking</h3><p>Customer sees placed → packed → dispatched → delivered, with courier link.</p></div>
+ <div><b>04</b><h3>Stock control</h3><p>Box counts drop as orders land; low-stock alert before you run out mid-week.</p></div>
+</div>
+<p class="note" style="margin-top:2rem">Demo preview only. Sample customers, amounts and stock — nothing here is real CUP2EAT data.</p>
+</main>
+<script src="assets/images.js"></script><script src="script.js"></script>
+</body></html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUP2EAT — Eat Your Drink | Edible Cups, Pan-India Delivery</title>
+<meta name="description" content="CUP2EAT edible cups in Chocolate, Vanilla and Elaichi, plus chocolate-coated cups for chai, coffee and hot chocolate. Wholesale boxes, café order builder and pan-India delivery from Ghaziabad.">
+<link rel="canonical" href="https://ariyanprasad.github.io/demos/cup2eat/">
+<meta property="og:title" content="CUP2EAT — Eat Your Drink"><meta property="og:description" content="Sip the chai. Eat the cup. Edible cups for cafés, carts and events, delivered across India."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M15 20h70l-9 62a8 8 0 0 1-8 7H32a8 8 0 0 1-8-7z' fill='%235a3418'/%3E%3Cpath d='M15 20h70l-2 14H17z' fill='%23c98a3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CUP2EAT","slogan":"Eat Your Drink","founder":{"@type":"Person","name":"Varun Khera"},"email":"varunkhera6@gmail.com","telephone":"+91-9818192575","address":{"@type":"PostalAddress","streetAddress":"1040 G, Nyay Khand 1, Indirapuram","addressLocality":"Ghaziabad","addressRegion":"UP","addressCountry":"IN"},"sameAs":["https://www.instagram.com/cup2eat/"]}</script>
+</head><body>
+<div class="demobar">Demo concept website — built to show CUP2EAT what its online store could look like. Not the official site yet.</div>
+<header class="nav"><a class="brand" href="#top"><img data-img="logo_profile" alt="CUP2EAT logo"><span>CUP<em>2</em>EAT</span></a>
+<nav><a href="#shop">Shop</a><a href="#wholesale">For cafés</a><a href="#proof">Deliveries</a><a href="#faq">FAQ</a><a href="admin.html">Admin preview</a></nav>
+<div class="navact"><button class="ghost" id="loginBtn">Login</button><button class="cartbtn" id="cartBtn">Cart <b id="cartCount">0</b></button></div></header>
+
+<main id="top">
+<section class="hero">
+ <div class="hero-copy reveal">
+  <p class="kicker">Edible cups · Zero waste · Pan-India delivery</p>
+  <h1>Sip the chai.<br><span>Eat the cup.</span></h1>
+  <p class="lede">CUP2EAT makes crunchy edible cups for chai, coffee, hot chocolate and ice cream — so the last bite of the drink is the cup itself, not a paper cup in the bin.</p>
+  <div class="cta"><a class="btn" href="#shop">Shop the boxes</a><a class="btn alt" href="#wholesale">Build a café order</a></div>
+  <ul class="proofchips"><li>FSSAI registration renewed</li><li>Chocolate · Vanilla · Elaichi</li><li>Wholesale orders open</li><li>Office: Indirapuram, Ghaziabad</li></ul>
+ </div>
+ <figure class="hero-img reveal"><img data-img="hero" alt="Hot chocolate served in a CUP2EAT chocolate-coated edible cup"><figcaption>Hot chocolate in the chocolate-coated cup — from @cup2eat</figcaption></figure>
+</section>
+
+<div class="marquee" aria-label="Cities CUP2EAT has delivered to"><div class="track" id="cityTrack"></div></div>
+
+<section id="shop" class="section">
+ <div class="shead reveal"><p class="kicker">The catalogue</p><h2>Boxes cafés actually reorder</h2>
+ <p>Prices below are the ones CUP2EAT posted on its own Instagram in December 2026. Confirm the current rate on WhatsApp before paying — the live store would keep these updated in one place.</p></div>
+ <div class="grid products" id="products"></div>
+</section>
+
+<section id="wholesale" class="section dark">
+ <div class="shead reveal"><p class="kicker light">Signature tool</p><h2>The café order builder</h2>
+ <p>Most café owners don't need a brochure — they need to know how many boxes, which flavours, and what it lands at in their city. Pick it here, send it in one tap.</p></div>
+ <div class="builder reveal">
+  <div class="bcol">
+   <label>Your business type<select id="bType"><option>Café / coffee shop</option><option>Tea cart / street cart</option><option>Restaurant / hotel</option><option>Event / wedding</option><option>Distributor</option><option>Home / personal</option></select></label>
+   <div class="flavours" id="flavours"></div>
+   <label>Delivery city<input id="bCity" placeholder="e.g. Mumbai, Jaipur, Hyderabad"></label>
+   <label>Your name<input id="bName" placeholder="Name"></label>
+  </div>
+  <aside class="bsum"><h3>Your order</h3><div id="bSummary"></div>
+   <p class="note">Estimate uses the posted wholesale box rate. Delivery is charged extra outside Delhi, as CUP2EAT states in its posts — final quote confirmed on WhatsApp.</p>
+   <a class="btn wa" id="bWhats" target="_blank" rel="noopener">Send this order on WhatsApp</a>
+   <button class="btn alt2" id="sampleBtn">Ask for a sample box instead</button>
+  </aside>
+ </div>
+</section>
+
+<section class="section split">
+ <div class="reveal"><p class="kicker">Try the maths</p><h2>How much plastic does your counter skip?</h2>
+ <p>Slide in your own numbers. This is your estimate, not a claim from us — every edible cup served is one disposable cup that never gets thrown.</p>
+ <label class="slider">Cups you serve a day <b id="cupsDayVal">120</b><input type="range" id="cupsDay" min="10" max="1000" step="10" value="120"></label>
+ <label class="slider">Days open a month <b id="daysVal">26</b><input type="range" id="daysOpen" min="10" max="31" value="26"></label>
+ <div class="calc"><div><strong id="calcMonth">3,120</strong><span>disposable cups skipped / month</span></div><div><strong id="calcYear">37,440</strong><span>skipped in a year</span></div></div>
+ <p class="note">And the part customers photograph: they get to eat the cup.</p></div>
+ <figure class="reveal"><img data-img="brownie" alt="Brownie served in a chocolate-coated edible cup"><figcaption>Brownie in a chocolate-coated cup — a menu item, not packaging.</figcaption></figure>
+</section>
+
+<section id="proof" class="section">
+ <div class="shead reveal"><p class="kicker">From the dispatch desk</p><h2>Boxes already travelling</h2>
+ <p>Recent deliveries CUP2EAT posted itself: 400 chocolate-coated cups to Hyderabad, 600 cups to Ajmer and Dehradun, 800 to Amritsar, 1,000 to Delhi — plus Jaipur, Jamnagar, Ahmedabad, Ludhiana and Meerut.</p></div>
+ <div class="stripwrap"><div class="strip" id="gallery"></div></div>
+ <div class="steps reveal">
+  <div><b>01</b><h3>Pick flavours</h3><p>Chocolate, Vanilla, Elaichi — or the chocolate-coated range for hot chocolate and coffee.</p></div>
+  <div><b>02</b><h3>Confirm on WhatsApp</h3><p>Rate, delivery charge for your city and dispatch date, confirmed by the team before you pay.</p></div>
+  <div><b>03</b><h3>Serve &amp; watch</h3><p>Chai, coffee, hot chocolate, brownies, ice cream. Customers sip, then bite.</p></div>
+  <div><b>04</b><h3>Reorder in one tap</h3><p>With a customer login, your last order, invoices and tracking sit in one place.</p></div>
+ </div>
+</section>
+
+<section class="section split founder">
+ <figure class="reveal"><img data-img="packing" alt="CUP2EAT orders being packed for dispatch"><figcaption>Packing orders at CUP2EAT, Ghaziabad.</figcaption></figure>
+ <div class="reveal"><p class="kicker">Founder</p><h2>Built by Varun Khera</h2>
+ <p>CUP2EAT runs out of Nyay Khand 1, Indirapuram, Ghaziabad, and dispatches across India. The pitch is simple and it is in the name: eat your drink. Orders today run through Instagram DMs and WhatsApp — this store is what that looks like when the catalogue, cart, invoices and tracking move onto one website.</p>
+ <div class="cta"><a class="btn" href="https://wa.me/919818192575?text=Hi%20Varun%2C%20I%20want%20to%20order%20CUP2EAT%20edible%20cups." target="_blank" rel="noopener">WhatsApp 98181 92575</a><a class="btn alt" href="https://www.instagram.com/cup2eat/" target="_blank" rel="noopener">@cup2eat on Instagram</a></div></div>
+</section>
+
+<section id="faq" class="section">
+ <div class="shead reveal"><p class="kicker">Before you order</p><h2>Questions café owners ask</h2></div>
+ <div class="faq" id="faqList"></div>
+</section>
+</main>
+
+<footer>
+ <div><strong>CUP2EAT — Eat Your Drink</strong><p>1040 G, Nyay Khand 1, Indirapuram, Ghaziabad, UP<br>WhatsApp <a href="https://wa.me/919818192575">+91 98181 92575</a> · <a href="mailto:varunkhera6@gmail.com">varunkhera6@gmail.com</a></p></div>
+ <div><a href="#shop">Shop</a><a href="#wholesale">Café order builder</a><a href="admin.html">Admin dashboard preview</a><a href="https://www.instagram.com/cup2eat/" target="_blank" rel="noopener">Instagram</a></div>
+ <p class="fine">Demo concept. Prices shown are from CUP2EAT's own December 2026 Instagram posts and must be reconfirmed before ordering. No live payments run on this demo.</p>
+</footer>
+
+<a class="stickywa" href="https://wa.me/919818192575?text=Hi%20CUP2EAT%2C%20I%20want%20to%20order%20edible%20cups." target="_blank" rel="noopener">Order on WhatsApp</a>
+
+<div class="drawer" id="drawer" aria-hidden="true"><div class="dhead"><h3>Your cart</h3><button id="closeDrawer">✕</button></div>
+<div id="cartItems"></div><div class="dtotal" id="cartTotal"></div>
+<button class="btn wide" id="checkoutBtn">Checkout (demo)</button>
+<p class="note">Demo checkout — no payment is taken here. The live store connects UPI/cards, auto-invoice and order tracking.</p></div>
+<div class="scrim" id="scrim"></div>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="mbox"><button class="mclose" id="modalClose">✕</button><div id="modalBody"></div></div></div>
+
+<script src="assets/images.js"></script><script src="script.js"></script>
+</body></html>
