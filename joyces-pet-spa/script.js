@@ -1,0 +1,14 @@
+document.querySelectorAll('[data-img]').forEach(i=>{if(window.IMGS[i.dataset.img])i.src=window.IMGS[i.dataset.img]});
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count;let n=0;const s=setInterval(()=>{n+=Math.ceil(t/40);if(n>=t){n=t;clearInterval(s)}el.textContent=n},30)});
+const paths={groom:'<b>Start with the coat check.</b> Bath, cut and finishing at Kemps Corner, Mon–Sat 10–6. Send a photo of your pet on WhatsApp and Joyce quotes for that breed and coat — then pick your slot below.',learn:'<b>Two ways in.</b> Basic (30 days) for the foundations, Advanced (60 days, with a 15-day internship) for breed-standard cuts and salon-ready skill. Certificate after the exam. Ask for the next batch below.'};
+const po=document.getElementById('pathOut');po.innerHTML=paths.groom;
+document.querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-path]').forEach(x=>x.classList.remove('on'));b.classList.add('on');po.innerHTML=paths[b.dataset.path]});
+const tabs={bath:'A proper bath and blow-dry, with products matched to coat and skin — and a trained eye checking for ticks, fleas and skin trouble while your pet is in the tub.',cut:'Haircuts and hairstyles shaped to the breed — Asian Fusion certified, so the teddy, the topknot and the neat summer cut are all in the repertoire.',paws:'Neat and tidy paws make all the difference — Joyce\u2019s own Tuesday tip. Nail and paw finishing so the groom looks done from every angle.'};
+const to=document.getElementById('tabOut');to.textContent=tabs.bath;
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('on'));b.classList.add('on');to.textContent=tabs[b.dataset.tab]});
+document.querySelectorAll('[data-course]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('need').value=a.dataset.course}));
+document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();
+const msg=`Hi Joyce, I'm ${nm.value||'...'}. I'd like: ${need.value}.${pet.value?' Pet: '+pet.value+'.':''}${day.value?' Preferred: '+day.value+'.':''} Please share the next slot / batch details.`;
+window.open('https://wa.me/919819861987?text='+encodeURIComponent(msg),'_blank')});
