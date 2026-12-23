@@ -6,7 +6,6 @@
 
 const WA_NUMBER = '919321762132';
 const MAX_BOX_ITEMS = 8;
-const OFFER_STORAGE_KEY = 'mg_demo_offer_v2';
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
@@ -304,10 +303,9 @@ nyBtns.forEach((btn) => {
 });
 
 /* ============================================================
-   8. Berry Box Order Game (Qty + Meter + Live Sync)
+   8. Berry Box Order Builder (Qty + Meter + Live Sync)
    ============================================================ */
 const boxMap = new Map(); // itemName -> quantity
-let demoOffer = '';
 
 const boxItemsEl = $('#boxItems');
 const boxTotalEl = $('#boxTotal');
@@ -430,79 +428,7 @@ if (clearBoxBtn) {
 }
 
 /* ============================================================
-   9. First-Visit Welcome Treat Reveal (5% / 10% / 15%)
-   ============================================================ */
-const offerSeal = $('#offerSeal');
-const offerText = $('#offerText');
-const offerReset = $('#offerReset');
-const sparkLayer = $('#sparkLayer');
-
-function fireSparks() {
-  if (!sparkLayer || prefersReduced) return;
-  sparkLayer.innerHTML = '';
-  const colors = ['#b82235', '#c89b6e', '#e7a4ae', '#3a1d20', '#f2dfd0'];
-  for (let i = 0; i < 12; i += 1) {
-    const dot = document.createElement('span');
-    dot.className = 'spark';
-    const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.3;
-    const dist = 46 + Math.random() * 68;
-    dot.style.left = '56px';
-    dot.style.top = '50%';
-    dot.style.background = colors[i % colors.length];
-    dot.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-    dot.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
-    sparkLayer.appendChild(dot);
-  }
-  window.setTimeout(() => { sparkLayer.innerHTML = ''; }, 950);
-}
-
-function applyOfferUI(value) {
-  demoOffer = value;
-  if (!offerSeal || !offerText) return;
-  if (value) {
-    offerSeal.classList.add('is-revealed');
-    offerSeal.innerHTML = `<span>${escapeHtml(value)}<small>Welcome</small></span>`;
-    offerText.innerHTML = `You revealed <strong>${escapeHtml(value)} off</strong> as a welcome treat. It&rsquo;s been noted in your WhatsApp message below.`;
-    if (offerReset) offerReset.hidden = false;
-  } else {
-    offerSeal.classList.remove('is-revealed');
-    offerSeal.innerHTML = `<span>Tap<small>Reveal</small></span>`;
-    offerText.innerHTML = `Tap the seal for a surprise <strong>5%, 10% or 15%</strong> welcome treat to mention in your WhatsApp message.`;
-    if (offerReset) offerReset.hidden = true;
-  }
-  updateWaPreview();
-}
-
-try {
-  const savedOffer = window.sessionStorage.getItem(OFFER_STORAGE_KEY);
-  if (savedOffer && ['5%', '10%', '15%'].includes(savedOffer)) {
-    applyOfferUI(savedOffer);
-  }
-} catch (_) {
-  // Ignore storage access errors in restricted contexts
-}
-
-if (offerSeal) {
-  offerSeal.addEventListener('click', () => {
-    if (demoOffer) return;
-    const tiers = ['5%', '10%', '15%'];
-    const picked = tiers[Math.floor(Math.random() * tiers.length)];
-    try { window.sessionStorage.setItem(OFFER_STORAGE_KEY, picked); } catch (_) {}
-    applyOfferUI(picked);
-    fireSparks();
-    showToast(`Unlocked ${picked} off welcome treat!`);
-  });
-}
-
-if (offerReset) {
-  offerReset.addEventListener('click', () => {
-    try { window.sessionStorage.removeItem(OFFER_STORAGE_KEY); } catch (_) {}
-    applyOfferUI('');
-  });
-}
-
-/* ============================================================
-   10. Live WhatsApp Message Preview & Order Submit
+   9. Live WhatsApp Message Preview & Order Submit
    ============================================================ */
 const orderForm = $('#orderForm');
 const waPreviewText = $('#waPreviewText');
@@ -528,7 +454,6 @@ function buildOrderMessage() {
   }
 
   if (date) lines.push('', `Needed on: ${date}`);
-  if (demoOffer) lines.push(`Welcome treat note: ${demoOffer} off`);
   if (msg) lines.push(`Notes: ${msg}`);
   lines.push('', `Contact number: ${phone || '[Your mobile]'}`);
   lines.push('', 'Please confirm availability and final price.');
