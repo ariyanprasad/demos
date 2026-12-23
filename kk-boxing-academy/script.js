@@ -36,44 +36,6 @@ document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('
  document.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected','false');});
  b.setAttribute('aria-selected','true');showTab(b.dataset.tab);});});
 
-/* Combo game */
-var rounds=[['Jab','Cross'],['Jab','Cross','Hook'],['Jab','Jab','Cross','Uppercut','Hook']];
-var round=0,step=0,score=0,playing=false,timer=null,startAt=0;
-var call=document.getElementById('comboCall'),msg=document.getElementById('gameMsg'),
- roundLabel=document.getElementById('roundLabel'),scoreLabel=document.getElementById('scoreLabel'),
- timerLabel=document.getElementById('timerLabel'),startBtn=document.getElementById('startGame'),cta=document.getElementById('gameCta');
-function setPads(on){document.querySelectorAll('.pad').forEach(function(p){p.disabled=!on;});}
-setPads(false);
-function tick(){timerLabel.textContent=((Date.now()-startAt)/1000).toFixed(1)+'s';}
-startBtn.addEventListener('click',function(){
- round=0;score=0;playing=true;cta.classList.add('hidden');startBtn.textContent='Restart';
- startAt=Date.now();clearInterval(timer);timer=setInterval(tick,100);beginRound();});
-function beginRound(){step=0;setPads(true);
- roundLabel.textContent='Round '+(round+1)+' of 3';
- scoreLabel.textContent='Score '+score;
- call.textContent='Coach calls: '+rounds[round].join(' → ');
- msg.textContent='Tap the pads in order. No skipping, champ.';}
-document.querySelectorAll('.pad').forEach(function(pad){pad.addEventListener('click',function(){
- if(!playing)return;
- var want=rounds[round][step];
- if(pad.dataset.punch===want){
-  pad.classList.add('hit');setTimeout(function(){pad.classList.remove('hit');},180);
-  step++;score+=10;scoreLabel.textContent='Score '+score;
-  if(step===rounds[round].length){
-   round++;
-   if(round===rounds.length){playing=false;setPads(false);clearInterval(timer);
-    var secs=((Date.now()-startAt)/1000).toFixed(1);
-    call.textContent='Bell! Combo cleared in '+secs+'s.';
-    msg.textContent='Score '+score+'. That footwork belongs in Marol. Tell the coach your goal below.';
-    cta.classList.remove('hidden');startBtn.textContent='Play again';}
-   else{msg.textContent='Clean round. Next combo coming…';setTimeout(beginRound,700);setPads(false);}
-  }
- }else{
-  pad.classList.add('wrong');setTimeout(function(){pad.classList.remove('wrong');},260);
-  score=Math.max(0,score-5);scoreLabel.textContent='Score '+score;
-  msg.textContent='Wrong pad — coach wanted '+want+'. Reset your feet, go again.';}
-});});
-
 /* Enquiry builder */
 var form=document.getElementById('enquiry'),out=document.getElementById('formOut'),links=document.getElementById('formLinks'),built='';
 form.addEventListener('submit',function(ev){ev.preventDefault();
