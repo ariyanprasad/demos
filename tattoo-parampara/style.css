@@ -34,3 +34,9 @@ footer{padding:5vw;text-align:center;color:#b9a888}.ghostword{font-family:Fraunc
 .stickywa{position:fixed;right:14px;bottom:14px;z-index:60}
 .offer{cursor:pointer;text-align:center;padding:34px;border-radius:24px;background:repeating-linear-gradient(45deg,#241a0e,#241a0e 14px,#1c140a 14px,#1c140a 28px);border:1px solid #e8a33d}
 @media(max-width:820px){.hero{grid-template-columns:1fr}nav .links{display:none}.track img{width:210px;height:260px}}
+/* VISUAL QA FIX 2026-12-23 */
+img{object-fit:cover!important;object-position:center!important;max-width:100%}
+.reel img,.reels img,[class*=reel] img{aspect-ratio:9/16;width:100%;height:auto;object-fit:cover}
+#galleryTrack,#track,.track,.marquee-track,.gallery-track{display:flex!important;width:max-content!important;animation:mqfix 32s linear infinite!important;will-change:transform}
+@keyframes mqfix{to{transform:translateX(-50%)}}
+#galleryTrack img,#track img,.track img{flex:0 0 auto}
