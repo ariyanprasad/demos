@@ -48,14 +48,6 @@ function update(){
  result.innerHTML='<p><strong>'+a.t+'</strong></p><p>'+a.p+'</p>'+
   '<a class="btn btn-plum" target="_blank" rel="noopener" href="https://wa.me/918169122846?text='+encodeURIComponent(msg)+'">WhatsApp this to the clinic</a>';}
 
-/* Offer reveal (demo concept) */
-var offers=['10% off your first family check-up','Free kids\u2019 dental check-up on first visit','5% off aligner consultation','15% off teeth cleaning for parents'];
-var offerBtn=document.getElementById('offerCard'),offerText=document.getElementById('offerText'),revealed=false;
-offerBtn.addEventListener('click',function(){
- if(revealed)return;revealed=true;
- var pick=offers[Math.floor(Math.random()*offers.length)];
- offerText.innerHTML='✦ '+pick+' ✦<small>Demo concept — the clinic decides the real first-visit offer. Screenshot this and ask on WhatsApp.</small>';});
-
 /* Booking form -> WhatsApp */
 var form=document.getElementById('enquiry'),out=document.getElementById('formOut');
 form.addEventListener('submit',function(ev){ev.preventDefault();
