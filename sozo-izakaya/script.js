@@ -222,20 +222,6 @@
     }
   ];
 
-  const OMIKUJI_SLIPS = [
-    {
-      title: 'Daikichi · First-Visit Welcome',
-      body: 'Sample idea: offer a welcome bite or drink when first-time guests book over WhatsApp.'
-    },
-    {
-      title: 'Kichi · Midweek Pairing',
-      body: 'Sample idea: a small perk for guests dropping in through the website.'
-    },
-    {
-      title: 'Shōkichi · Regulars Card',
-      body: 'Sample idea: collect stamps across Versova, Borivali, Malad, Chembur & Marol.'
-    }
-  ];
 
   /* ------------------------------------------------------------------------
      2. Noren-Curtain Loader (fast, safe, never traps user)
@@ -514,7 +500,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Build Your Tray Game -> Branch-Specific WhatsApp Enquiry
+     8. Build Your Tray Order Planner -> Branch-Specific WhatsApp Enquiry
      ------------------------------------------------------------------------ */
   const branchPillsEl = document.getElementById('branchPills');
   const moodPresetsEl = document.getElementById('moodPresets');
@@ -706,27 +692,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Omikuji Demo Concept Offer Reveal
-     ------------------------------------------------------------------------ */
-  const omikujiBtn = document.getElementById('omikujiBtn');
-  const omikujiSlip = document.getElementById('omikujiSlip');
-  let slipIndex = 0;
-
-  omikujiBtn?.addEventListener('click', () => {
-    const slip = OMIKUJI_SLIPS[slipIndex % OMIKUJI_SLIPS.length];
-    slipIndex++;
-    omikujiSlip.classList.add('is-revealed');
-    omikujiSlip.innerHTML = `
-      <span class="badge badge-gold">Demo only · not live</span>
-      <strong>${slip.title}</strong>
-      <p>${slip.body}</p>
-    `;
-    omikujiBtn.textContent = 'Draw Another Slip';
-    playRevealSfx();
-  });
-
-  /* ------------------------------------------------------------------------
-     10. Reel Wall (Real 1:1 Thumbnails + Play Buttons)
+     9. Reel Wall (Real 1:1 Thumbnails + Play Buttons)
      ------------------------------------------------------------------------ */
   const reelsGrid = document.getElementById('reelsGrid');
   if (reelsGrid) {

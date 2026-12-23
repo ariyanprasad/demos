@@ -1046,7 +1046,7 @@ h3 {
 }
 
 /* ==========================================================================
-   Signature Feature: Build Your Tray Game -> WhatsApp
+   Signature Feature: Build Your Tray Order Planner -> WhatsApp
    ========================================================================== */
 .tray-layout {
   display: grid;
@@ -1291,57 +1291,6 @@ h3 {
   margin: 0.8rem 0 0;
   font-size: 0.74rem;
   color: var(--muted);
-}
-
-/* ==========================================================================
-   Omikuji Offer Reveal (Explicitly Labelled Demo Concept)
-   ========================================================================== */
-.omikuji-card {
-  margin-top: clamp(2rem, 4vw, 3rem);
-  border-radius: var(--r-lg);
-  border: 1px solid rgba(214, 169, 84, 0.35);
-  background:
-    radial-gradient(circle at 88% 50%, rgba(214, 169, 84, 0.12), transparent 55%),
-    linear-gradient(135deg, #1a1410 0%, #130f0d 100%);
-  padding: clamp(1.4rem, 3vw, 2.2rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: 1.5rem;
-  align-items: center;
-}
-
-.omikuji-slip {
-  border-radius: var(--r-md);
-  border: 1px dashed rgba(214, 169, 84, 0.45);
-  background: rgba(11, 9, 8, 0.65);
-  padding: 1.2rem;
-  text-align: center;
-  min-height: 138px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.omikuji-slip.is-revealed {
-  border-style: solid;
-  border-color: var(--gold);
-  background: linear-gradient(160deg, #241b12 0%, #16110d 100%);
-  animation: gentleFade 0.28s ease;
-}
-
-.omikuji-slip strong {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  color: #f3d28f;
-}
-
-.omikuji-slip p {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--ink-soft);
-  max-width: 34ch;
 }
 
 /* ==========================================================================
@@ -2125,9 +2074,6 @@ h3 {
   .chef-layout,
   .faq-layout,
   .enquiry-card,
-  .omikuji-card {
-    grid-template-columns: 1fr;
-  }
 
   .hero-visual {
     max-width: 520px;
