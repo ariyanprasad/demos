@@ -1,6 +1,5 @@
 window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),800));
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.getElementById('candle').onclick=e=>{e.currentTarget.classList.toggle('lit');document.getElementById('litmsg').textContent=e.currentTarget.classList.contains('lit')?'Lit. That is the feeling your guests take home — now build the gift below.':'Tap the candle again to light it.'};
 const picks={};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{document.querySelectorAll(`[data-group="${b.dataset.group}"]`).forEach(x=>x.classList.remove('on'));b.classList.add('on');picks[b.dataset.group]=b.textContent.trim();update()});
 const qty=document.getElementById('qty');qty.oninput=update;
 function summary(){return `${qty.value} × ${picks.style||'handcrafted candles'} for ${picks.occasion||'your occasion'}`}
