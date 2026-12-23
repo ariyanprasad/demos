@@ -1,5 +1,5 @@
 /* ============================================================
-   Mindgobbling — Editorial Patisserie Demo Concept
+   Mindgobbling — Bandra West Artisanal Bakery
    Palette derived from @mind.gobbling photography:
    Espresso Cocoa, Strawberry Glaze, Blush Milk & Parchment Linen
    ============================================================ */
@@ -39,7 +39,7 @@
   --shadow-dark: 0 32px 80px -30px rgba(0, 0, 0, 0.55);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.25, 1.12, 0.4, 1);
 
   --max-w: 1280px;
   --pad-x: clamp(1.1rem, 4.2vw, 3.2rem);
@@ -100,7 +100,7 @@ button {
   cursor: pointer;
 }
 
-h1, h2, h3, h4, .wordmark, .loader-word {
+h1, h2, h3, h4, .wordmark {
   font-family: var(--serif);
   font-weight: 600;
   line-height: 0.98;
@@ -124,7 +124,7 @@ h3 {
   line-height: 1.08;
 }
 
-h1 em, h2 em, h3 em, .wordmark em, .loader-word em {
+h1 em, h2 em, h3 em, .wordmark em {
   font-style: italic;
   font-weight: 400;
   color: var(--crimson);
@@ -148,129 +148,261 @@ h1 em, h2 em, h3 em, .wordmark em, .loader-word em {
 }
 
 /* ============================================================
-   Loading Screen Curtain (non-blocking, with Skip)
+   Bakery Noren-Curtain Split Intro (non-blocking, with Skip)
+   Warm woven linen panels with MIND | GOBBLING parting horizontally
    ============================================================ */
-.loader {
+.noren {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: radial-gradient(circle at 50% 38%, #351519 0%, var(--espresso) 68%);
-  color: var(--parchment);
-  display: grid;
-  place-items: center;
-  padding: 2rem;
-  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease, visibility 0.85s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
 }
 
-.loader.is-done {
-  transform: translateY(-102%);
-  opacity: 0.98;
-  visibility: hidden;
+.noren.is-open {
   pointer-events: none;
 }
 
-.loader-inner {
-  display: grid;
-  justify-items: center;
-  gap: 1.35rem;
+.noren.is-done {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.noren-valance {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 auto;
+  background: linear-gradient(180deg, #240f11 0%, #321619 100%);
+  color: #e6cbb0;
+  padding: 0.72rem 1rem 0.68rem;
   text-align: center;
+  border-bottom: 2px solid #c89b6e;
+  box-shadow: 0 10px 26px -8px rgba(20, 7, 9, 0.45);
+  transition: transform 0.78s cubic-bezier(0.7, 0, 0.25, 1), opacity 0.6s ease;
 }
 
-.loader-kicker {
+.noren-rod {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #8b623d 0%, #d8b38c 32%, #a87b51 50%, #d8b38c 72%, #8b623d 100%);
+}
+
+.noren-valance-text {
+  display: inline-block;
   font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
+  font-size: clamp(0.6rem, 1.3vw, 0.72rem);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--caramel-soft);
-  margin: 0;
+  line-height: 1.2;
 }
 
-.loader-word {
-  font-size: clamp(2.9rem, 9.5vw, 5.8rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  color: #fff6ee;
-  animation: loaderPulse 1.6s var(--ease) infinite alternate;
+.noren.is-open .noren-valance {
+  transform: translateY(-108%);
+  opacity: 0.85;
 }
 
-.loader-word em {
-  color: #ff99a5;
+.noren-panels {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
 }
 
-@keyframes loaderPulse {
-  from { opacity: 0.82; transform: translateY(3px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.loader-track {
-  width: min(280px, 72vw);
-  height: 2px;
-  background: rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius-pill);
-  overflow: hidden;
-}
-
-.loader-track span {
-  display: block;
+.noren-panel {
+  position: relative;
   height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--caramel-soft), #ff8f9c, var(--crimson));
-  border-radius: inherit;
-  animation: loaderFill 1.15s var(--ease) forwards;
+  overflow: hidden;
+  transition: transform 0.92s cubic-bezier(0.74, 0, 0.2, 1);
+  will-change: transform;
 }
 
-@keyframes loaderFill {
-  to { width: 100%; }
+.noren-panel--left {
+  transform-origin: left center;
+  box-shadow: inset -18px 0 32px -22px rgba(42, 18, 20, 0.28);
+  border-right: 1px solid rgba(48, 21, 24, 0.18);
 }
 
-.loader-skip {
-  margin-top: 0.35rem;
-  background: transparent;
-  color: #f6e7dc;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: var(--radius-pill);
-  padding: 0.6rem 1.45rem;
-  min-height: 44px;
-  font-size: 0.8rem;
+.noren-panel--right {
+  transform-origin: right center;
+  box-shadow: inset 18px 0 32px -22px rgba(42, 18, 20, 0.28);
+  border-left: 1px solid rgba(255, 250, 244, 0.6);
+}
+
+.noren.is-open .noren-panel--left {
+  transform: translateX(-103%);
+}
+
+.noren.is-open .noren-panel--right {
+  transform: translateX(103%);
+}
+
+.noren-fabric {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.3rem, 0.9vw, 0.65rem);
+  padding: 2rem clamp(0.75rem, 3vw, 2.8rem) 4.8rem;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(130, 92, 62, 0.028) 0px,
+      rgba(130, 92, 62, 0.028) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(130, 92, 62, 0.018) 0px,
+      rgba(130, 92, 62, 0.018) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    linear-gradient(180deg, #faf2e8 0%, #f3e6d6 55%, #ebd9c6 100%);
+  border-bottom: 8px solid #b52134;
+}
+
+.noren-panel--left .noren-fabric {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.noren-panel--right .noren-fabric {
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Delicate hanging crease shadows like real bakery linen */
+.noren-fabric::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(60, 28, 22, 0.05) 0%,
+    transparent 18%,
+    rgba(255, 255, 255, 0.16) 45%,
+    transparent 74%,
+    rgba(60, 28, 22, 0.06) 100%
+  );
+}
+
+/* Stitched hem accent near bottom of each panel */
+.noren-stitch {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  border-top: 1.5px dashed rgba(181, 33, 52, 0.34);
+  pointer-events: none;
+}
+
+.noren-sub {
+  position: relative;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(0.95rem, 2.2vw, 1.45rem);
+  color: #8a5646;
+  line-height: 1.1;
+}
+
+.noren-word {
+  position: relative;
+  font-family: var(--serif);
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  font-size: clamp(1.22rem, 5vw, 4.35rem);
+  letter-spacing: clamp(0.06em, 0.14vw + 0.04em, 0.16em);
+  line-height: 0.96;
+  color: var(--espresso);
+  white-space: nowrap;
 }
 
-.loader-skip:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.55);
+.noren-panel--left .noren-word {
+  padding-right: clamp(0.6rem, 1.8vw, 1.4rem);
+}
+
+.noren-panel--right .noren-word {
+  padding-left: clamp(0.6rem, 1.8vw, 1.4rem);
+}
+
+.noren-seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: clamp(38px, 5vw, 52px);
+  height: clamp(38px, 5vw, 52px);
+  margin-left: calc(clamp(38px, 5vw, 52px) / -2);
+  margin-top: calc(clamp(38px, 5vw, 52px) / -2 - 1.4rem);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d13044 0%, #9b1526 100%);
+  border: 2px solid #f7ebe0;
+  box-shadow: 0 8px 18px -6px rgba(34, 14, 16, 0.45);
+  display: grid;
+  place-items: center;
+  color: #fff6ee;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  line-height: 1;
+  pointer-events: none;
+  transition: transform 0.38s ease, opacity 0.32s ease;
+}
+
+.noren-seal em {
+  font-style: italic;
+  font-weight: 500;
   transform: translateY(-1px);
 }
 
-/* ============================================================
-   Demo Ribbon + Header
-   ============================================================ */
-.demo-ribbon {
-  background: var(--espresso);
-  color: var(--caramel-soft);
-  text-align: center;
-  padding: 0.52rem 1rem;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.65rem;
-  flex-wrap: wrap;
+.noren.is-open .noren-seal {
+  opacity: 0;
+  transform: scale(0.75);
 }
 
-.demo-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ff7c8c;
-  flex: 0 0 auto;
-  box-shadow: 0 0 0 4px rgba(255, 124, 140, 0.16);
+.noren-skip {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.6rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 5;
+  background: rgba(34, 14, 16, 0.88);
+  color: #faf0e6;
+  border: 1px solid rgba(200, 155, 110, 0.45);
+  border-radius: var(--radius-pill);
+  padding: 0.58rem 1.4rem;
+  min-height: 42px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px -10px rgba(24, 10, 12, 0.45);
+  transition: background 0.22s ease, opacity 0.3s ease, transform 0.22s ease;
 }
+
+.noren-skip:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+}
+
+.noren.is-open .noren-skip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
 
 .site-header {
   position: sticky;
@@ -764,7 +896,7 @@ h1 em, h2 em, h3 em, .wordmark em, .loader-word em {
   height: 112px;
   z-index: 4;
   pointer-events: none;
-  animation: stampSpin 26s linear infinite;
+  transform: rotate(-7deg);
 }
 
 .hero-stamp svg {
@@ -773,8 +905,74 @@ h1 em, h2 em, h3 em, .wordmark em, .loader-word em {
   filter: drop-shadow(0 12px 20px rgba(34, 14, 16, 0.14));
 }
 
-@keyframes stampSpin {
-  to { transform: rotate(360deg); }
+/* ============================================================
+   Honest Trust & Channels Strip (Instagram / Facebook / WhatsApp)
+   ============================================================ */
+.trust-strip {
+  background: var(--linen);
+  border-top: 1px solid var(--sand);
+  padding-block: clamp(1.1rem, 2.2vw, 1.55rem);
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(36, 17, 18, 0.08);
+  text-decoration: none;
+  transition: transform 0.28s var(--ease), border-color 0.25s ease, background 0.25s ease;
+}
+
+a.trust-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(194, 30, 51, 0.35);
+  background: var(--porcelain);
+}
+
+.trust-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  background: var(--blush);
+  color: var(--crimson);
+  border: 1px solid rgba(194, 30, 51, 0.14);
+}
+
+.trust-icon--wa {
+  background: rgba(37, 211, 102, 0.12);
+  color: #1c7c41;
+  border-color: rgba(28, 124, 65, 0.18);
+}
+
+.trust-copy {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.trust-copy strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--espresso);
+  line-height: 1.25;
+}
+
+.trust-copy span {
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.3;
 }
 
 /* Aspect-matched Media Frame Helpers */
@@ -874,13 +1072,7 @@ h1 em, h2 em, h3 em, .wordmark em, .loader-word em {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #ff6e80;
-  animation: liveBlink 1.8s ease-in-out infinite;
-}
-
-@keyframes liveBlink {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.82); }
+  background: #e07a88;
 }
 
 .gallery-handle {
@@ -911,7 +1103,12 @@ h1 em, h2 em, h3 em, .wordmark em, .loader-word em {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marqueeScroll 46s linear infinite;
+  animation: marqueeScroll 50s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
 }
 
 .marquee-group {
@@ -1881,9 +2078,8 @@ h1 em, h2 em, h3 em, .wordmark em, .loader-word em {
   display: grid;
   place-items: center;
   border: 2px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45);
-  transition: transform 0.35s var(--ease-spring), background 0.25s ease;
-  animation: playHalo 2.6s ease-out infinite;
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.42);
+  transition: transform 0.3s var(--ease), background 0.25s ease;
 }
 
 .reel-play svg {
@@ -1893,14 +2089,8 @@ h1 em, h2 em, h3 em, .wordmark em, .loader-word em {
 }
 
 .reel-card:hover .reel-play {
-  transform: scale(1.12);
+  transform: scale(1.08);
   background: var(--espresso);
-}
-
-@keyframes playHalo {
-  0% { box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(194, 30, 51, 0.48); }
-  70% { box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45), 0 0 0 13px rgba(194, 30, 51, 0); }
-  100% { box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(194, 30, 51, 0); }
 }
 
 .reel-tag {
@@ -2495,8 +2685,8 @@ h1 em, h2 em, h3 em, .wordmark em, .loader-word em {
    ============================================================ */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+  transform: translateY(14px);
+  transition: opacity 0.58s var(--ease), transform 0.58s var(--ease);
 }
 
 .reveal.is-in {
@@ -2552,6 +2742,10 @@ h1 em, h2 em, h3 em, .wordmark em, .loader-word em {
   }
 
   .menu-row {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2619,11 +2813,17 @@ h1 em, h2 em, h3 em, .wordmark em, .loader-word em {
     transition: none;
   }
 
-  .hero-stamp,
-  .reel-play,
-  .loader-word,
-  .live-dot {
-    animation: none;
+  .noren-panel,
+  .noren-valance,
+  .noren-seal {
+    transition: opacity 0.25s ease;
+  }
+
+  .noren.is-open .noren-panel--left,
+  .noren.is-open .noren-panel--right,
+  .noren.is-open .noren-valance {
+    transform: none;
+    opacity: 0;
   }
 
   /* Keep marquee gentle instead of broken frozen state */
